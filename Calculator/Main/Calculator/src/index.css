@@ -1,0 +1,186 @@
+/* Global application variables and default styles. */
+:root {
+  /* Main text color. */
+  --text: #6b6375;
+  /* Heading and emphasized text color. */
+  --text-h: #08060d;
+  /* Application background color. */
+  --bg: #fff;
+  /* Default border color. */
+  --border: #e5e4e7;
+  /* Code background color. */
+  --code-bg: #f4f3ec;
+  /* Main accent color. */
+  --accent: #aa3bff;
+  /* Subtle accent background color. */
+  --accent-bg: rgba(170, 59, 255, 0.1);
+  /* Subtle accent border color. */
+  --accent-border: rgba(170, 59, 255, 0.5);
+  /* Subtle social-section background color. */
+  --social-bg: rgba(244, 243, 236, 0.5);
+  /* Default element shadow. */
+  --shadow:
+    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+
+  /* Normal text font family. */
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  /* Heading font family. */
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  /* Monospace font family for code. */
+  --mono: ui-monospace, Consolas, monospace;
+
+  /* Sets the default font size, line height, and font family. */
+  font: 18px/145% var(--sans);
+  /* Adds slight spacing between letters. */
+  letter-spacing: 0.18px;
+  /* Lets the browser choose light or dark native controls. */
+  color-scheme: light dark;
+  /* Applies the global text color. */
+  color: var(--text);
+  /* Applies the global background color. */
+  background: var(--bg);
+  /* Prevents browsers from inventing missing font styles. */
+  font-synthesis: none;
+  /* Optimizes text rendering for readability. */
+  text-rendering: optimizeLegibility;
+  /* Smooths fonts in WebKit browsers. */
+  -webkit-font-smoothing: antialiased;
+  /* Smooths fonts in Firefox on macOS. */
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Responsive rule for screens up to 1024px wide. */
+  @media (max-width: 1024px) {
+    /* Reduces the base font size on smaller screens. */
+    font-size: 16px;
+  }
+}
+
+/* Applies theme changes when the user's device prefers dark mode. */
+@media (prefers-color-scheme: dark) {
+  /* Dark-mode versions of the global variables. */
+  :root {
+    /* Dark-mode text color. */
+    --text: #9ca3af;
+    /* Dark-mode heading color. */
+    --text-h: #f3f4f6;
+    /* Dark-mode background color. */
+    --bg: #16171d;
+    /* Dark-mode border color. */
+    --border: #2e303a;
+    /* Dark-mode code background. */
+    --code-bg: #1f2028;
+    /* Dark-mode accent color. */
+    --accent: #c084fc;
+    /* Dark-mode subtle accent background. */
+    --accent-bg: rgba(192, 132, 252, 0.15);
+    /* Dark-mode subtle accent border. */
+    --accent-border: rgba(192, 132, 252, 0.5);
+    /* Dark-mode social-section background. */
+    --social-bg: rgba(47, 48, 58, 0.5);
+    /* Dark-mode element shadow. */
+    --shadow:
+      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  }
+
+  /* Targets icons inside the social section in dark mode. */
+  #social .button-icon {
+    /* Makes dark icons visible on the dark background. */
+    filter: invert(1) brightness(2);
+  }
+}
+
+/* Targets the whole page body. */
+body {
+  /* Removes the browser's default outer spacing. */
+  margin: 0;
+  padding: 0;
+}
+
+/* Targets the element where React mounts the application. */
+#root {
+  /* Sets the root container width. */
+  width: 1126px;
+  /* Stops the root from exceeding the viewport width. */
+  max-width: 100%;
+  /* Centers the root horizontally. */
+  margin: 0 auto;
+  /* Centers text inside the root by default. */
+  text-align: center;
+  /* Adds left and right borders. */
+  border-inline: 1px solid var(--border);
+  /* Makes the root at least as tall as the visible viewport. */
+  min-height: 100svh;
+  /* Makes the root a flex container. */
+  display: flex;
+  /* Stacks root children vertically. */
+  flex-direction: column;
+  /* Includes borders in the declared width. */
+  box-sizing: border-box;
+}
+
+/* Targets both first- and second-level headings. */
+h1,
+h2 {
+  /* Uses the heading font family. */
+  font-family: var(--heading);
+  /* Uses a medium font weight. */
+  font-weight: 500;
+  /* Uses the heading text color. */
+  color: var(--text-h);
+}
+
+/* Targets the largest heading. */
+h1 {
+  /* Sets the h1 font size. */
+  font-size: 56px;
+  /* Tightens h1 letter spacing. */
+  letter-spacing: -1.68px;
+  /* Adds vertical space around h1. */
+  margin: 32px 0;
+
+  /* Responsive rule for smaller screens. */
+  @media (max-width: 1024px) {
+    /* Reduces h1 size on smaller screens. */
+    font-size: 36px;
+    /* Reduces h1 spacing on smaller screens. */
+    margin: 20px 0;
+  }
+}
+
+/* Targets the second-level heading. */
+h2 {
+  /* Sets the h2 font size. */
+  font-size: 24px;
+  /* Sets the h2 line height. */
+  line-height: 118%;
+  /* Slightly tightens h2 letter spacing. */
+  letter-spacing: -0.24px;
+  /* Adds space below h2. */
+  margin: 0 0 8px;
+
+  /* Responsive rule for smaller screens. */
+  @media (max-width: 1024px) {
+    /* Reduces h2 size on smaller screens. */
+    font-size: 20px;
+  }
+}
+
+/* Targets all paragraph elements. */
+p {
+  /* Removes the browser's default paragraph margins. */
+  margin: 0;
+}
+
+/* Targets inline code and elements with the counter class. */
+code,
+.counter {
+  /* Uses the monospace font family. */
+  font-family: var(--mono);
+  /* Sizes the element around its content. */
+  display: inline-flex;
+  /* Rounds the element corners. */
+  border-radius: 4px;
+  /* Uses the heading color for contrast. */
+  color: var(--text-h);
+}
+
